@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <link rel="stylesheet" href="assets/style/main.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="header-left">
+          <h1>Todo App</h1>
+          <p id="currentDate"></p>
+        </div>
+
+        <div class="header-right">
+          <div class="profile-image">
+            <img src="assets/images/profile.png" alt="p-profile" />
+          </div>
+          <div class="profile-name">
+            <h3>John Smith</h3>
+            <p>Web Developer</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="modal" id="todoModal">
+        <div class="modal-content">
+          <span class="close" id="closeModalButton"
+            ><i data-feather="x"></i
+          ></span>
+          <h3>Add Todo</h3>
+          <input type="text" id="addTask" placeholder="Enter your task..." />
+          <form>
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </form>
+          <button id="addTaskButton">Add</button>
+        </div>
+      </div>
+
+      <div class="todo-container">
+        <div class="todo-filter">
+          <button class="filter-button" data-filter="all">All</button>
+          <button class="filter-button" data-filter="active">Active</button>
+          <button class="filter-button" data-filter="completed">
+            Completed
+          </button>
+        </div>
+      </div>
+
+      <div class="todo-list" id="todoList">
+        <ul id="taskList"></ul>
+      </div>
+
+      <div class="empty-state hidden">
+        <i data-feather="list"></i>
+        <p>Your todo list is empty</p>
+      </div>
+
+      <footer>
+        <button id="openModalButton" class="open-modal-button">
+          Add To-do
+        </button>
+        <p id="items-left">0 item left</p>
+        <button id="clear-completed">Clear completed</button>
+      </footer>
+    </div>
+    <script src="assets/script/main.js"></script>
+    <script>
+      feather.replace();
+    </script>
+  </body>
+</html>
